@@ -1,157 +1,116 @@
-import{ TextField, Box, Grid, Typography, Button } from '@mui/material';
-export default function TwoColumnLayoute() {
-  return (
-    <Box
-      sx={{
-        backgroundImage: 'url(https://www.muralguys.ca/cdn/shop/products/RoseyWaves-02_1800x1800.png?v=1616705733)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        minHeight: '100vh',
-        p: { xs: 2, sm: 3, md: 4 },
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-      }}
-    >
-      <Grid container spacing={4}>
-        {/* Left Column */}
-        <Grid item xs={12} md={6}>
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: '100%',
-              px: { xs: 1, sm: 2 },
-            }}
-          >
-            <Box sx={{ maxWidth: 660, width: '100%' }}>
-              <Typography
-                variant="h3"
-                sx={{
-                  color: 'white',
-                  fontWeight: 800,
-                  mb: 3,
-                  fontFamily: 'Open Sans, sans-serif',
-                  fontSize: { xs: '2rem', sm: '2.5rem', md: '3.5rem' },
-                  textAlign: { xs: 'center', md: 'left' },
-                }}
-              >
-                Learn to code by watching others
-              </Typography>
+"use client"
+import React, { useState } from "react";
+import Image from "next/image";
+import "./page.css";
 
-              <Typography
-                variant="body1"
-                sx={{
-                  color: 'white',
-                  fontSize: { xs: '1rem', sm: '1.2rem', md: '1.4rem' },
-                  lineHeight: 1.5,
-                  fontWeight: 500,
-                  fontFamily: 'Arial, sans-serif',
-                  textAlign: { xs: 'center', md: 'left' },
-                }}
-              >
-                See how experienced developers solve problems in real-time.
-                Watching scripted tutorials is great, but understanding how
-                developers think is invaluable.
-              </Typography>
-            </Box>
-          </Box>
-        </Grid>
-
-        {/* Right Column */}
-        <Grid item xs={12} md={6}>
-          <Box
-            display="flex"
-            flexDirection="column"
-            gap={2}
-            alignItems="center"
-            sx={{ px: { xs: 1, sm: 2 } }}
-          >
-            <Button
-              fullWidth
-             sx={{
-           maxWidth: 660,
-           width: '100%',
-           backgroundColor: 'purple',
-           color: 'white',
-           textAlign: 'center',
-           py: { xs: 1.5, sm: 2 },
-           borderRadius: 1,
-           fontSize: '1rem',
-           fontWeight: 'normal', // Set default to normal
-           '&:hover': {
-             backgroundColor: '#6a0dad',
-           },
-         }}
-        >
-          <Box component="span" sx={{ fontWeight: 'bold' }}>
-         Try it free 7 days
-         </Box>
-         <Box component="span" sx={{ fontWeight: 'normal', ml: 1}}>
-         then $20/mo. thereafter
-        </Box>
-        </Button>
-
-            <Box
-              component="form"
-              display="flex"
-              flexDirection="column"
-              gap={2}
-              sx={{
-                backgroundColor: 'white',
-                borderRadius: 2,
-                p: { xs: 3, sm: 4 },
-                boxShadow: 4,
-                maxWidth: 660,
-                width: '100%',
-              }}
-            >
-              <TextField label="First Name" variant="outlined" fullWidth />
-              <TextField label="Last Name" variant="outlined" fullWidth />
-              <TextField label="Email Address" variant="outlined" fullWidth />
-              <TextField
-                label="Password"
-                type="password"
-                variant="outlined"
-                fullWidth
-              />
-
-              <Button
-                type="submit"
-                variant="contained"
-                fullWidth
-                sx={{
-                  backgroundColor: '#ea0b95ff',
-                  color: 'white',
-                  fontWeight: 600,
-                  py: 1.5,
-                  fontSize: '1rem',
-                  mt: 1,
-                  '&:hover': {
-                    backgroundColor: '#be308aff',
-                  },
-                }}
-              >
-                CLAIM YOUR FREE TRIAL
-              </Button>
-
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                align="center"
-                sx={{ mt: 2 }}
-              >
-                By clicking the button, you are agreeing to our{' '}
-                <span style={{ color: 'red' }}>Terms and Services</span>.
-              </Typography>
-            </Box>
-          </Box>
-        </Grid>
-      </Grid>
-    </Box>
-  );
+interface DestinationData {
+name: string;
+description: string;
+distance: string;
+time: string;
+image: string;
 }
 
+export default function Destination() {
+const [planet, setPlanet] = useState<keyof typeof destinations>("moon");
+
+const destinations: Record<string, DestinationData> = {
+moon: {
+name: "MOON",
+description:
+"See our planet as you've never seen it before. A perfect relaxing trip away to help regain perspective and come back refreshed. While you're there, take in some history by visiting the Luna 2 and Apollo 11 landing sites.",
+distance: "384,400 KM",
+time: "3 DAYS",
+image: "/image-moon.png",
+},
+mars: {
+name: "MARS",
+description:
+"Don't forget to pack your hiking boots. You'll need them to tackle Olympus Mons, the tallest planetary mountain in our solar system. It's two and a half times the size of Everest!",
+distance: "225 MIL. KM",
+time: "9 MONTHS",
+image: "/image-mars.png",
+},
+europa: {
+name: "EUROPA",
+description:
+"The smallest of the four Galilean moons orbiting Jupiter, Europa is a winter lover's dream. With its icy surface, it's perfect for a little ice skating and exploration.",
+distance: "628 MIL. KM",
+time: "3 YEARS",
+image: "/image-europa.png",
+},
+titan: {
+name: "TITAN",
+description:
+"The only moon known to have a dense atmosphere other than Earth, Titan is a home away from home—just a few billion kilometers away. Fly through thick orange clouds and enjoy the methane lakes below.",
+distance: "1.6 BIL. KM",
+time: "7 YEARS",
+image: "/image-titan.png",
+},
+};
+
+const current = destinations[planet];
+
+return (
+<main
+className="destination"
+style={{
+backgroundImage: "url('/background-destination-desktop.jpg')",
+backgroundSize: "cover",
+backgroundPosition: "center",
+}}
+>
+{/* NAVBAR */}
+<nav className="navbar">
+<ul>
+<li>00 HOME</li>
+<li className="active">01 DESTINATION</li>
+<li>02 CREW</li>
+<li>03 TECHNOLOGY</li>
+</ul>
+</nav>
+
+{/* DESTINATION CONTENT */}
+<div className="destination-content">
+{/* LEFT SECTION */}
+<div className="planet-section">
+<h5>
+<span>01</span> PICK YOUR DESTINATION
+</h5>
+<img src={current.image} alt={current.name} className="planet-img" />
+</div>
+
+{/* RIGHT SECTION */}
+<div className="info-section">
+<div className="tabs">
+{Object.keys(destinations).map((key) => (
+<button
+key={key}
+className={planet === key ? "active" : ""}
+onClick={() => setPlanet(key as keyof typeof destinations)}
+>
+{destinations[key].name}
+</button>
+))}
+</div>
+
+<h1>{current.name}</h1>
+<p>{current.description}</p>
+
+<div className="divider"></div>
+
+<div className="stats">
+<div>
+<h6>AVG. DISTANCE</h6>
+<p>{current.distance}</p>
+</div>
+<div>
+<h6>EST. TRAVEL TIME</h6>
+<p>{current.time}</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+);
+}
